@@ -1,0 +1,70 @@
+.notice-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1200;
+  width: min(380px, calc(100vw - 24px));
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-card);
+  color: var(--text-heading);
+  box-shadow: 0 12px 36px rgb(12 36 25 / 14%), 0 2px 6px rgb(12 36 25 / 6%);
+}
+.notice-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 16px;
+}
+.notice-list {
+  max-height: min(416px, calc(100dvh - 142px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.notice-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  gap: 5px;
+}
+.notice-panel button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.notice-heading button { font-size: 13px; color: var(--primary); font-weight: 600; min-height: 40px; }
+.notice-heading button:hover { text-decoration: underline; }
+.notice-item { display: grid; grid-template-columns: minmax(0,1fr) 42px; }
+.notice-item + .notice-item { border-top: 1px solid var(--border-color); }
+.notice-item[data-unread=true] { background: color-mix(in srgb, var(--primary) 6%, var(--bg-card)); }
+.notice-item:hover { background: var(--bg-hover); }
+.notice-item .notice-open {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 4px 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notice-open strong { font-size: 14px; line-height: 1.4; font-weight: 600; }
+.notice-open i { display: inline-block; width: 7px; height: 7px; background: var(--primary); border-radius: 50%; margin: 0 7px 2px 0; }
+.notice-open span { color: var(--text-main); }
+.notice-open time, .notice-item .notice-delete, .notice-empty { color: var(--text-muted); font-size: 12px; }
+.notice-item .notice-delete { width: 34px; height: 34px; margin-top: 7px; border-radius: 9px; }
+.notice-item .notice-delete:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--danger) 9%,transparent); color: var(--danger); }
+.notice-empty { padding: 32px 12px; text-align: center; font-size: 14px; }
+[data-theme="dark"] .notice-open span { color: #d1dae6; }
+[data-theme="dark"] .notice-panel :is(time,.notice-delete,.notice-empty) { color: #afbed1; }
+@media (max-width: 600px) {
+  .notice-panel { position: fixed; top: 60px; right: 12px; }
+  .notice-item .notice-delete { width: 40px; height: 40px; margin-top: 4px; }
+}

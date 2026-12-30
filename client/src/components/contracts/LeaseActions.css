@@ -1,0 +1,38 @@
+.lease-dialog .lease-summary, .lease-dialog .lease-entry {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.lease-dialog .lease-summary { background: color-mix(in srgb,var(--primary) 6%,var(--bg-card)); }
+.lease-dialog .lease-summary strong { color: var(--primary); }
+.lease-dialog p { margin: 5px 0; white-space: pre-line; }
+.lease-dialog h4 { margin: 0; font-size: 1rem; }
+.lease-dialog small { display: block; font-size: .84rem; }
+.lease-dialog fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+}
+.lease-dialog label { min-width: 0; display: grid; gap: 5px; }
+.lease-dialog :is(input,textarea) {
+  width: 100%; max-width: 100%; min-width: 0; margin: 0; box-sizing: border-box;
+}
+.lease-dialog textarea { resize: vertical; min-height: 74px; }
+.lease-dialog .lease-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.lease-dialog .lease-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lease-dialog .lease-buttons .btn { flex: 1 1 135px; min-height: 44px; white-space: normal; }
+.lease-dialog .lease-entry .btn { margin-top: 8px; }
+.lease-dialog .lease-photos { display: grid; gap: 8px; }
+.lease-dialog .lease-photos img { border-radius: 8px; margin-top: 6px; }
+@media (max-width: 480px) {
+  .lease-dialog .lease-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lease-dialog :is(input,textarea) { font-size: 16px; }
+  .lease-dialog .lease-buttons .btn { flex-basis: 100%; }
+}

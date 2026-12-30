@@ -1,0 +1,92 @@
+package ra.demo.controller.landlord;
+
+import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import ra.demo.model.dto.response.ApiResponse;
+import ra.demo.model.dto.response.RoomResponse;
+import ra.demo.model.dto.request.RoomRequest;
+import ra.demo.service.landlord.LandlordRoomService;
+
+import java.io.IOException;
+import java.security.Principal;
+
+@RestController
+@RequestMapping("/api/rooms")
+@PreAuthorize("hasRole('LANDLORD')")
+@RequiredArgsConstructor
+public class LandlordRoomController {
+
+    private final LandlordRoomService landlordRoomService;
+
+    private final RoomValidator validator;
+
+    @InitBinder
+    void roomValidation(org.springframework.web.bind.WebDataBinder binder) {
+        if (binder.getTarget() instanceof RoomRequest) binder.addValidators(validator);
+    }
+
+    @PostMapping
+    public ResponseEntity<?> createRoom(Principal principal, @Valid @RequestBody RoomRequest request) {
+        return ResponseEntity.ok(landlordRoomService.createRoom(principal.getName(), request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateRoom(Principal principal, @PathVariable Long id, @Valid @RequestBody RoomRequest request) {
+        return ResponseEntity.ok(landlordRoomService.updateRoom(principal.getName(), id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteRoom(Principal principal, @PathVariable Long id) {
+        landlordRoomService.deleteRoom(principal.getName(), id);
+        return ResponseEntity.ok(new ApiResponse(true, "Xóa phòng trọ thành công (Đã cập nhật trạng thái Ngừng hoạt động)."));
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> changeRoomStatus(Principal principal, @PathVariable Long id, @RequestParam("status") String status) {
+        RoomResponse response = landlordRoomService.changeRoomStatus(principal.getName(), id, status);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/my-listings")
+    public ResponseEntity<?> getMyListings(
+            Principal principal,
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        Page<RoomResponse> result = landlordRoomService.getMyListings(principal.getName(), pageable);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/landlord/export")
+    public ResponseEntity<byte[]> exportLandlordRoomsToExcel(Principal principal) throws IOException {
+        byte[] excelData = landlordRoomService.exportLandlordRoomsToExcel(principal.getName());
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=Danh_sach_phong.xlsx")
+                .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                .body(excelData);
+    }
+
+    @PostMapping("/{id}/images")
+    public ResponseEntity<?> uploadRoomImage(
+            Principal principal,
+            @PathVariable Long id,
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "isCover", defaultValue = "false") boolean isCover) throws IOException {
+        RoomResponse response = landlordRoomService.addRoomMedia(principal.getName(), id, file, isCover);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/images/{imageId}")
+    public ResponseEntity<?> deleteRoomImage(Principal principal, @PathVariable Long imageId) {
+        landlordRoomService.deleteRoomImage(principal.getName(), imageId);
+        return ResponseEntity.ok(new ApiResponse(true, "Xóa hình ảnh phòng trọ thành công"));
+    }
+}

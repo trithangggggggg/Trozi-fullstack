@@ -1,0 +1,129 @@
+.listing-submit { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.listing-submit small { flex: 1 1 300px; color: var(--text-muted); line-height: 1.5; }
+.portal-main-inner:has(.listing-submit) { padding-bottom: 72px; }
+@media (max-width: 640px) {
+  .listing-submit small { flex-basis: 100%; }
+  .listing-submit .btn { flex: 1 1 auto; min-height: 44px; padding-inline: 10px; }
+}
+
+html:has(.modal-overlay), body:has(.modal-overlay) { overflow: hidden; }
+body .modal-overlay {
+  /* Visual viewport measurements are outside the desktop admin layout's CSS zoom. */
+  --overlay-height: calc(var(--dialog-height, 100dvh) / var(--admin-scale, 1));
+  height: var(--overlay-height);
+  top: calc(var(--dialog-top, 0px) / var(--admin-scale, 1));
+  padding: 12px;
+  background: rgb(6 23 19 / 48%);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+}
+.modal-overlay :is(.modal-content, .contract-modal-shell) {
+  max-height: calc(var(--overlay-height) - 24px - env(safe-area-inset-bottom));
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 70px rgb(5 28 19 / 20%);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  overflow-wrap: anywhere;
+}
+.modal-overlay .modal-header, .modal-overlay .modal-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 12px 20px;
+}
+.modal-overlay .modal-header { justify-content: space-between; border-bottom: 1px solid var(--border-color); }
+.modal-overlay .modal-header h3 { font-size: 1.1rem; line-height: 1.35; margin: 0; }
+.modal-overlay .modal-footer { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--border-color); }
+.modal-overlay .close-btn {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: var(--bg-hover);
+  color: var(--text-heading);
+  border-radius: 50%;
+  flex: 0 0 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.modal-overlay :is(.modal-body, .contract-modal-body) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.trozi-dialog .modal-content, .trozi-dialog form { display: flex; flex-direction: column; min-height: 0; }
+.trozi-dialog .modal-content { width: 100%; max-width: min(100%, var(--dialog-width, 480px)); padding: 0; }
+.trozi-dialog [data-size=small] { --dialog-width: 400px; }
+.trozi-dialog [data-size=wide] { --dialog-width: 640px; }
+.trozi-dialog .modal-body:not([hidden]), .trozi-dialog .viewing-feedback { display: grid; gap: 10px; font-size: .92rem; }
+.trozi-dialog .modal-body { padding: 18px 20px; }
+.trozi-dialog .modal-body[hidden] { display: none; }
+.trozi-dialog small { color: color-mix(in srgb, var(--text-heading) 34%, var(--text-muted)); }
+.trozi-dialog label { font-weight: 600; }
+.report-lock { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: var(--bg-hover); }
+.report-lock input { accent-color: var(--primary); flex: 0 0 18px; height: 18px; }
+.report-history article { border: 1px solid var(--border-color); background: var(--bg-card); padding: 16px; border-radius: 14px; margin: 12px 0; overflow-wrap: anywhere; }
+.report-answer { padding: 12px; border-left: 3px solid var(--primary); background: var(--bg-hover); }
+.report-actions { display: flex; justify-content: center; gap: 8px; }
+:is(form,.modal-overlay,.portal-layout) .input-control {
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+  background-color: var(--bg-input);
+  color: var(--text-heading);
+  transition: border-color .16s, box-shadow .16s;
+}
+:is(form,.modal-overlay) .input-control { min-height: 44px; }
+:is(form,.modal-overlay,.portal-layout) .input-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+form .input-control[aria-invalid=true] { border-color: var(--danger); }
+form .field-error { color: color-mix(in srgb, var(--danger) 76%, var(--text-heading)); font-size: .84rem; margin: 4px 0; line-height: 1.45; }
+:is(form,.modal-overlay,.portal-layout) .btn, .swal2-popup button.swal2-styled {
+  border-radius: 10px;
+  font-weight: 650;
+  gap: 7px;
+  white-space: normal;
+  transition: background-color .16s, box-shadow .16s;
+}
+:is(form,.modal-footer) .btn:not(.btn-sm), .swal2-popup button.swal2-styled { min-height: 44px; }
+:is(form,.modal-overlay,.portal-layout) button:disabled { cursor: not-allowed; opacity: .62; }
+:is(form,.modal-overlay,.portal-layout) :is(button,a):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ui-spin { animation: ui-spin .85s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .modal-overlay :is(.modal-header,.modal-footer) { padding: 9px 14px; }
+  .trozi-dialog .modal-body { padding: 14px; }
+  .trozi-dialog .modal-footer .btn { padding-inline: 10px; flex: 1 1 auto; }
+  :is(form,.modal-overlay) .input-control { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay *, form .btn, .swal2-popup { transition: none !important; animation: none !important; }
+}
+
+.rating-picker { display: flex; justify-content: center; }
+.rating-picker button { width: 44px; height: 44px; color: #d8910b; background: transparent; cursor: pointer; border: 0; }
+form.review-reply { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-top: 14px; }
+form.review-reply textarea { grid-column: 1 / -1; resize: vertical; }
+form.review-reply small { color: var(--text-muted); }
+
+.modal-overlay .modal-content, .modal-overlay .modal-content > form:not(.contract-modal-body) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.modal-overlay .modal-header > div { min-width: 0; }
+.modal-overlay .modal-header small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal-overlay .modal-content > .modal-body { overflow-y: auto; }
+.trozi-dialog .modal-body:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+.trozi-dialog { z-index: 11000; }
+.trozi-dialog .modal-footer > .btn { min-height: 44px; }
+.trozi-dialog .btn-danger { color: white; background: #b92332; }
+[data-theme=dark] :is(.modal-overlay, .report-history, .room-editor, .swal2-popup) {
+  --text-main: #d9e3e6;
+  --text-muted: #afbacd;
+}
+@media (pointer: coarse) {
+  .modal-overlay .btn, .portal-layout td[data-mobile=actions] .btn, .portal-layout .mobile-filters button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

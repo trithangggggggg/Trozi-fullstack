@@ -1,0 +1,30 @@
+package ra.demo.service.common;
+
+import java.time.Instant;
+import lombok.Getter;
+import ra.demo.model.entity.ActionChallenge;
+
+// The caller commits only the challenge or failed attempt, before any protected write.
+@Getter
+public class OtpPrompt extends RuntimeException {
+    private final boolean newAddress;
+
+    public OtpPrompt(String message, boolean newAddress) {
+        super(message);
+        this.newAddress = newAddress;
+    }
+
+    private long expiresIn;
+    private long resendIn;
+    private String destination = "";
+
+    public OtpPrompt(String message, boolean newAddress, ActionChallenge row, String address) {
+        this(message, newAddress);
+        long now = Instant.now().getEpochSecond();
+        if (row.getDigest() != null) expiresIn = Math.max(0, row.getExpiresAt().getEpochSecond() - now);
+        if (row.getSentAt() != null) resendIn = Math.max(0, row.getSentAt().getEpochSecond() + 60 - now);
+        if (row.getSent() >= 5) resendIn = Math.max(resendIn, row.getWindowStart().getEpochSecond() + 900 - now);
+        if (address != null && address.indexOf('@') > 0)
+            destination = address.charAt(0) + "***" + address.substring(address.indexOf('@'));
+    }
+}
